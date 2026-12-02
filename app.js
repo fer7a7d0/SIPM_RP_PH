@@ -922,6 +922,7 @@ function renderDashboard() {
 function renderMonthlyFlowChart() {
   const historicalData = APP_STATE.dashboard.monthlyFlowByMonth || [];
   const activityNames = getMonthlyFlowActivityNames(historicalData);
+  renderMonthlyFlowKpiLegend(activityNames);
   const currentYear = formatDateKey(new Date()).slice(0, 4);
   const availableYears = [...new Set(historicalData.map((month) => String(month.monthKey).slice(0, 4)))];
   if (!availableYears.includes(currentYear)) {
@@ -1010,6 +1011,15 @@ function getMonthlyFlowActivityKey(activity) {
 function getMonthlyFlowActivityColor(activity, activityNames) {
   const index = Math.max(0, activityNames.indexOf(activity));
   return `var(--chart-series-${(index % 12) + 1})`;
+}
+
+function renderMonthlyFlowKpiLegend(activityNames) {
+  document.querySelectorAll(".kpi-flow-label").forEach((label) => {
+    const activity = activityNames.find((name) =>
+      getMonthlyFlowActivityTooltipLabel(name) === label.dataset.flowSeries
+    );
+    label.style.setProperty("--kpi-flow-series-color", getMonthlyFlowActivityColor(activity, activityNames));
+  });
 }
 
 function renderMonthlyFlowActivityOptions(activityNames) {

@@ -795,6 +795,21 @@ textarea:focus {
   overflow-wrap: anywhere;
 }
 
+.kpi-dual-row .kpi-flow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kpi-flow-label::before {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--kpi-flow-series-color, var(--chart-series-1));
+  content: "";
+}
+
 .kpi-dual-row strong {
   max-width: 100%;
   font-size: 1.15rem;
