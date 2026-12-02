@@ -163,6 +163,7 @@ function initApp() {
   syncDateDisplayFromValue("production");
   startClock();
   loadInitialData();
+  loadDashboard();
 }
 
 function initializeDashboardFilters() {
